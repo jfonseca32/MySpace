@@ -20,4 +20,5 @@ urlpatterns = [
         name="users-logout",
     ),
     path("profile/", views.profile, name="users-profile"),
+    path("profile/update", views.profile_update, name="users-profile-update"),
 ]
