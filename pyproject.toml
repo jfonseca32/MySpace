@@ -3,7 +3,9 @@ name = "myspace"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "crispy-bootstrap4>=2026.2",
     "django>=6.1.4",
+    "django-crispy-forms>=2.7",
 ]
 
 [dependency-groups]
