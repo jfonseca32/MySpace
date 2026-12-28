@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+    <div class="content-section">
+        <form method="post">
+            <!-- security key to access form -->
+            {% csrf_token %}
+            <!-- Sign up box -->
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">Join Today</legend>
+                {{ form|crispy }}
+            </fieldset>
+            <!-- Sign up button -->
+            <div class="form-group">
+                <button class="btn btn-outline-info" type="submit">Sign Up</button>
+            </div>
+            <!-- Sign in box -->
+            <fieldset class="border-top pt-3">
+                <small class="text-muted">
+                    Already Have an Account? <a class="ml-2" href="{% url 'users-login' %}">Sign In</a>
+                </small>
+            </fieldset>
+        </form>
+    </div>
+{% endblock content %}

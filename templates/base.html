@@ -43,8 +43,16 @@
                         </div>
                         <!-- Navbar Right Side -->
                         <div class="navbar-nav">
-                            <a class="nav-item nav-link" href="#">Login</a>
-                            <a class="nav-item nav-link" href="#">Register</a>
+                            {% if user.is_authenticated %}
+                                <a class="nav-item nav-link" href="{% url 'users-profile' %}">Profile</a>
+                                <form method="post" action="{% url 'users-logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-link nav-link">Logout</button>
+                                </form>
+                            {% else %}
+                                <a class="nav-item nav-link" href="{% url 'users-login' %}">Login</a>
+                                <a class="nav-item nav-link" href="{% url 'users-register' %}">Register</a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -53,9 +61,16 @@
         <!-- Content Containter -->
         <main role="main" class="container">
             <div class="row">
+                <!-- Status Messages -->
                 <div class="col-md-8">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
                     {% block content %}{% endblock %}
                 </div>
+                <!-- Toolbar -->
                 <div class="col-md-4">
                     <div class="content-section">
                         <h3>Toolbar</h3>
