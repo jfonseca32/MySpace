@@ -1,27 +1,27 @@
-from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from django.forms import EmailField, ModelForm
 
 from .models import Profile
 
 
 class UserRegisterForm(UserCreationForm):
-    email = forms.EmailField()  # require email
+    email = EmailField()  # require email
 
     class Meta:
         model = User  # model to work with
         fields = ("username", "email", "password1", "password2")  # fields to work with
 
 
-class UserUpdateForm(forms.ModelForm):
-    email = forms.EmailField()
+class UserUpdateForm(ModelForm):
+    email = EmailField()
 
     class Meta:
         model = User
         fields = ("username", "email")
 
 
-class ProfileUpdateForm(forms.ModelForm):
+class ProfileUpdateForm(ModelForm):
     class Meta:
         model = Profile
-        fields = ("image",)
+        fields = ("image", "description")

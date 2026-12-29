@@ -5,6 +5,7 @@ from PIL import Image
 
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
+    description = models.TextField(blank=True, default="")
     image = models.ImageField(
         default="profile_pics/default.png", upload_to="profile_pics"
     )
@@ -12,8 +13,8 @@ class Profile(models.Model):
     def __str__(self):
         return f"{self.user.username} Profile"
 
-    def save(self, **kwargs: object) -> None:
-        super().save(**kwargs)
+    def save(self, *args: object, **kwargs: object) -> None:
+        super().save(*args, **kwargs)
 
         # Resize if too big
         img = Image.open(self.image.path)
